@@ -1,0 +1,11 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+proj_env/
+venv/
+.env/
+
+# Serialized training artifacts (can be regenerated)
+*.pkl
