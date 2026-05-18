@@ -30,17 +30,9 @@ def select_action(Q_table, state, n_actions, epsilon):
     Returns:
         Selected action (int)
     """
-    ##########################################################
-    # Implement epsilon-greedy action selection
-    # With probability epsilon: return random action
-    # Otherwise: return action with highest Q-value
-    ##########################################################
-    
-    # Exploration
     if random.uniform(0, 1) < epsilon:
         return random.randint(0, n_actions - 1)
 
-    # Exploitation: choose action with highest Q-value
     best_action = 0
     best_value = float('-inf')
     for a in range(n_actions):
@@ -49,10 +41,6 @@ def select_action(Q_table, state, n_actions, epsilon):
             best_value = q_value
             best_action = a
     return best_action
-
-    ##########################################################
-    # END
-    ##########################################################
 
 
 def update_Q(Q_table, state, action, reward, next_state, done, n_actions, alpha, gamma):
@@ -73,15 +61,6 @@ def update_Q(Q_table, state, action, reward, next_state, done, n_actions, alpha,
         alpha: Learning rate
         gamma: Discount factor
     """
-    ##########################################################
-    # Implement Q-learning update
-    # 1. Get current Q-value: Q_table[(state, action)]
-    # 2. Compute target:
-    #    - if done: target = reward
-    #    - else: target = reward + gamma * max_a' Q(next_state, a')
-    # 3. Update: Q(s,a) = (1-alpha) * Q(s,a) + alpha * target
-    ##########################################################
-
     current_Q = Q_table[(state, action)]
 
     if done:
@@ -95,13 +74,8 @@ def update_Q(Q_table, state, action, reward, next_state, done, n_actions, alpha,
                 max_next_Q = q_next
         target = reward + gamma * max_next_Q
 
-    # Q-learning update
     new_Q = (1 - alpha) * current_Q + alpha * target
     Q_table[(state, action)] = new_Q
-
-    ##########################################################
-    # END
-    ##########################################################
 
 
 if __name__ == "__main__":
@@ -112,6 +86,7 @@ if __name__ == "__main__":
 
     # Initialize Q-table
     Q_table = defaultdict(default_Q_value)
+    epsilon = EPSILON
 
     # Training loop
     for episode in range(EPISODES):
@@ -122,7 +97,7 @@ if __name__ == "__main__":
 
         while not done and step < MAX_STEPS:
             # Select action
-            action = select_action(Q_table, state, n_actions, EPSILON)
+            action = select_action(Q_table, state, n_actions, epsilon)
 
             # Take action
             next_state, reward, terminated, truncated, _ = env.step(action)
@@ -138,14 +113,14 @@ if __name__ == "__main__":
             step += 1
 
         # Decay epsilon
-        EPSILON *= EPSILON_DECAY
+        epsilon *= EPSILON_DECAY
 
         # Print progress
         if episode % 1000 == 0:
-            print(f"Episode {episode}, Epsilon: {EPSILON:.3f}, Steps: {step}")
+            print(f"Episode {episode}, Epsilon: {epsilon:.3f}, Steps: {step}")
 
     # Save Q-table and final epsilon
     with open('Q_TABLE_QLearning.pkl', 'wb') as f:
-        pickle.dump([Q_table, EPSILON], f)
+        pickle.dump([Q_table, epsilon], f)
 
     print("Training completed!")

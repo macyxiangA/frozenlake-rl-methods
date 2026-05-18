@@ -35,19 +35,6 @@ def value_iteration(env, gamma, theta, max_iterations):
     for iteration in range(max_iterations):
         delta = 0
 
-        ##########################################################
-        # Implement Value Iteration
-        #
-        # For each state s:
-        #   1. Compute action values for all actions:
-        #      R(s,a) = Σ P(s'|s,a)[r + γ·V(s')]
-        #   2. Update V(s) = max_a R(s,a)
-        #   3. Track maximum change: delta = max(delta, |V_new(s) - V_old(s)|)
-        #
-        # Hint: Use env.unwrapped.P[state][action] to get transitions
-        #       It returns list of (probability, next_state, reward, done)
-        ##########################################################
-
         for state in range(n_states):
             old_v = V_table[state]
 
@@ -63,10 +50,6 @@ def value_iteration(env, gamma, theta, max_iterations):
 
             V_table[state] = new_v
             delta = max(delta, abs(new_v - old_v))
-
-        ##########################################################
-        # END
-        ##########################################################
 
         # Print progress
         if iteration % 100 == 0:

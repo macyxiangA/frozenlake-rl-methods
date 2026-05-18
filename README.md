@@ -62,7 +62,7 @@ This project requires Python 3 and the following libraries:
 
 They can be installed with:
 
-    pip install gymnasium numpy matplotlib
+    pip install -r requirements.txt
 
 ## Generated Files and Version Control
 
